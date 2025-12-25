@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="utf-8">
     <title>Book Management - List Books</title>
@@ -75,7 +76,10 @@
     <h1>Book Management System</h1>
 </header>
 <main>
-    <a href="/books/add" class="btn btn-add">Add New Book</a>
+
+    <div sec:authorize="hasRole('ROLE_ADMIN')">
+        <a href="/books/add" class="btn btn-add">Add New Book</a>
+    </div>
 
     <div class="search-form">
         <form method="GET" action="/books">
@@ -92,16 +96,17 @@
             <th>Genre</th>
             <th>Avg Rating</th>
             <th>Author</th>
+            <th sec:authorize="hasRole('ROLE_ADMIN')">Actions</th>
         </tr>
         </thead>
         <tbody>
-        <!-- Use Thymeleaf to iterate over books and display them -->
         <tr th:each="book : ${books}">
             <td th:text="${book.title}"></td>
             <td th:text="${book.genre}"></td>
             <td th:text="${book.averageRating}"></td>
             <td th:text="${book.author.name} + ' ' + ${book.author.surname}"></td>
-            <td>
+
+            <td sec:authorize="hasRole('ROLE_ADMIN')">
                 <a th:href="@{'/books/book-form/' + ${book.id}}" class="btn btn-edit">Edit</a>
                 <a th:href="@{'/books/delete/' + ${book.id}}" class="btn btn-delete">Delete</a>
             </td>
